@@ -2,7 +2,9 @@
 
 Does motion on a product photo get more clicks than the still? Make a few looping motion variants of one product photo with [tbc/mischief-1](https://openrouter.ai/tbc/mischief-1) on OpenRouter, show each visitor one of them or the plain still, and see which one people click. Three variants of one product cost 4.5 cents.
 
-<!-- Demo GIF of the variants goes here after the first paid run (see docs/). -->
+| The still (control) | Slow push in |
+| --- | --- |
+| ![The sample product still](docs/still.jpg) | ![The same still with a slow push in, looped](docs/push-in.gif) |
 
 ## Copy for AI
 
