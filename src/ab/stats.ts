@@ -56,9 +56,9 @@ export function compare(control: ArmCounts, variant: ArmCounts, comparisons: num
   const k = Math.max(1, comparisons);
   const adjusted = alpha / k;
   const difference = rate(variant) - rate(control);
-  for (const [name, arm] of [["the still", control], ["this variant", variant]] as const) {
+  for (const [name, arm] of [["The still", control], ["This variant", variant]] as const) {
     if (arm.visitors < MIN_VISITORS) {
-      return { difference, z: null, p: null, alpha: adjusted, verdict: "too-few", reason: `${name} has ${arm.visitors} visitors; wait for ${MIN_VISITORS}.` };
+      return { difference, z: null, p: null, alpha: adjusted, verdict: "too-few", reason: `${name} has ${arm.visitors} ${arm.visitors === 1 ? "visitor" : "visitors"}; wait for ${MIN_VISITORS}.` };
     }
     if (arm.clickers < MIN_EVENTS || arm.visitors - arm.clickers < MIN_EVENTS) {
       return { difference, z: null, p: null, alpha: adjusted, verdict: "too-few", reason: `${name} needs at least ${MIN_EVENTS} clicks and ${MIN_EVENTS} visitors who did not click.` };

@@ -212,6 +212,18 @@ test("stopping lets submitted clips finish and starts no new ones", async () => 
   await rm(dir, { recursive: true });
 });
 
+test("two clips with the same inputs are made once and both get the video", async () => {
+  const dir = await tempDir();
+  const fake = fakeMischief();
+  const same = specs(1)[0]!;
+  const { records, totals } = await runClips([same, { ...same, key: "same-again" }], { dir, generate: fake.generate, resume: fake.resume });
+  assert.equal(fake.submits.length, 1);
+  assert.equal(records[1]!.status, "cached");
+  assert.equal(records[1]!.video, records[0]!.video);
+  assert.equal(totals.costUsd, 0.015);
+  await rm(dir, { recursive: true });
+});
+
 test("keys must be unique and file-safe", async () => {
   const dir = await tempDir();
   await assert.rejects(runClips([...specs(1), ...specs(1)], { dir }), /used twice/);

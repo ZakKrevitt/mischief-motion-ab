@@ -53,7 +53,10 @@ export async function toWideFrame(
   const sourceAspect = meta.width / meta.height;
   const target = width / height;
 
-  if (Math.abs(sourceAspect - target) / target < 0.03) {
+  // Close to the frame already: crop to fill. 480p is 832x480 (1.733), not 16:9 (1.778), and
+  // image models return 16:9 as 1376x768 (1.792), 3.4% off. Padding that would shrink the
+  // picture inside a blurred border for a 3% difference; cropping loses under 5% of the width.
+  if (Math.abs(sourceAspect - target) / target < 0.05) {
     const jpeg = await sharp(source).resize(width, height, { fit: "cover" }).jpeg({ quality: 90 }).toBuffer();
     return { jpeg: new Uint8Array(jpeg), width, height, fill: "none", sourceAspect };
   }

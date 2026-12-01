@@ -176,7 +176,14 @@ export async function runClips(specs: ClipSpec[], opts: RunClipsOptions): Promis
   let stopReason: string | null = null;
   const started = Date.now();
 
-  await mapWithConcurrency(specs, opts.concurrency ?? CONCURRENCY, async (spec, i) => {
+  // Two clips with the same inputs (the same photo twice, say) are made once: the later ones
+  // reuse the first one's video after the batch, instead of submitting and paying again.
+  const firstOf = new Map<string, number>();
+  const duplicates: number[] = [];
+  records.forEach((r, i) => (firstOf.has(r.hash) ? duplicates.push(i) : firstOf.set(r.hash, i)));
+  const unique = specs.map((spec, i) => ({ spec, i })).filter(({ i }) => !duplicates.includes(i));
+
+  await mapWithConcurrency(unique, opts.concurrency ?? CONCURRENCY, async ({ spec, i }) => {
     const rec = records[i]!;
     const entry = ledger[rec.hash];
     const file = `${spec.key}.mp4`;
@@ -277,6 +284,14 @@ export async function runClips(specs: ClipSpec[], opts: RunClipsOptions): Promis
     await persist();
     emit(rec);
   });
+
+  for (const i of duplicates) {
+    const rec = records[i]!;
+    const first = records[firstOf.get(rec.hash)!]!;
+    if (first.video) Object.assign(rec, { status: "cached", video: first.video, jobId: first.jobId, firstCostUsd: first.costUsd || first.firstCostUsd });
+    else Object.assign(rec, { status: first.status === "failed" ? "failed" : "skipped", error: `Same inputs as ${first.key}: ${first.error ?? "not made"}` });
+    emit(rec);
+  }
 
   await writing;
   const count = (s: ClipStatus) => records.filter((r) => r.status === s).length;

@@ -13,7 +13,7 @@
 
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { basename } from "node:path";
+import { basename, extname } from "node:path";
 import { parseArgs } from "node:util";
 import { DURATIONS, RESOLUTIONS, type Duration, type Resolution } from "../src/mischief.ts";
 import type { Fill } from "../src/app/canvas.ts";
@@ -58,7 +58,7 @@ if (!dryRun && loop !== "none" && !(await hasFfmpeg())) console.warn("ffmpeg not
 
 const opts = {
   image: new Uint8Array(await readFile(imagePath!)),
-  name: values.name ?? basename(imagePath!),
+  name: values.name ?? basename(imagePath!, extname(imagePath!)),
   variants: values.variants.split(",").map((s) => s.trim()).filter(Boolean),
   duration,
   resolution,

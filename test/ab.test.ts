@@ -214,6 +214,15 @@ function fakeGenerate() {
   return { generate, requests };
 }
 
+test("an image model's 16:9 (1376x768) is cropped to the frame, not padded", async () => {
+  const { toWideFrame } = await import("../src/app/canvas.ts");
+  const wide = new Uint8Array(await sharp({ create: { width: 1376, height: 768, channels: 3, background: "#f4c6d0" } }).jpeg().toBuffer());
+  const frame = await toWideFrame(wide, { resolution: "480p" });
+  assert.equal(frame.fill, "none");
+  const square = await productPhoto();
+  assert.notEqual((await toWideFrame(square, { resolution: "480p" })).fill, "none");
+});
+
 test("experimentId makes a safe folder name", () => {
   assert.equal(experimentId("Fur Bottle.PNG"), "fur-bottle");
   assert.equal(experimentId("../../etc/passwd"), "etc-passwd");
