@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product page</title>
+  <meta name="description" content="A demo product page that shows each visitor one motion variant, or the still, and counts clicks.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%232440a8'/%3E%3Crect x='3' y='4' width='10' height='8' fill='%23eef0f5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="name" href="/">mischief-motion-ab</a>
+    <a href="/results.html" id="results-link">Results</a>
+  </header>
+
+  <main class="product" id="product" hidden>
+    <figure class="stage" id="stage"></figure>
+    <div class="details">
+      <h1 id="title"></h1>
+      <p class="price">$48.00</p>
+      <p class="blurb">The demo stands in for your product page. Each visitor sees one arm of the test, the same one on every visit. Pressing the button counts a click for that arm.</p>
+      <button class="buy" id="buy" type="button">Add to basket</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <p class="arm">You are in arm <strong id="arm-name"></strong>. Open a private window to be assigned again.</p>
+    </div>
+  </main>
+
+  <main class="results empty" id="empty" hidden>
+    <h1>No experiment yet</h1>
+    <p>Make one from a product photo: <code>npm run test-run -- samples/fur-bottle.png</code>, then reload this page.</p>
+  </main>
+
+  <main class="results empty" id="error" hidden>
+    <h1>The test could not load</h1>
+    <p id="error-text"></p>
+    <button class="buy" type="button" onclick="location.reload()" style="width:auto">Try again</button>
+  </main>
+
+  <script src="/product.js" type="module"></script>
+</body>
+</html>

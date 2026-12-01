@@ -1,0 +1,7 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Photoreal cinematic still on 35mm film with fine grain. Wide 16:9, symmetrical, centred, deadpan framing. A single product shown like a character: a plump hot-water bottle in a fluffy cobalt-blue fur cover with a cream knitted collar, standing upright on a small cream pedestal in the exact centre of a tidy candy-pink shop interior, a cobalt-blue door behind it and a matching red stool on each side. Soft diffused daylight, no harsh shadows. Whimsical but played straight. Plenty of space around the product. No people, no text, no logos.",
+  "costUsd": 0.138344,
+  "costIsEstimate": false,
+  "createdAt": "2026-12-01T06:44:41.951Z"
+}
