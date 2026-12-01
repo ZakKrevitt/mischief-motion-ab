@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A/B results</title>
+  <meta name="description" content="Click rate per motion variant against the still, with a two-proportion test.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%232440a8'/%3E%3Crect x='3' y='4' width='10' height='8' fill='%23eef0f5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="name" href="/">mischief-motion-ab</a>
+    <a href="/" id="page-link">Product page</a>
+  </header>
+
+  <main class="results">
+    <h1 id="heading">Results</h1>
+    <div class="picker" id="picker" hidden>
+      <label for="experiment">Experiment</label>
+      <select id="experiment"></select>
+    </div>
+    <p class="summary" id="summary" role="status" aria-live="polite">Loading the counts</p>
+    <div class="table-wrap" id="table-wrap" hidden>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Arm</th>
+            <th scope="col">Visitors</th>
+            <th scope="col">Clicked</th>
+            <th scope="col">Click rate</th>
+            <th scope="col">Against the still</th>
+            <th scope="col">Verdict</th>
+            <th scope="col">File size</th>
+            <th scope="col">Why</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="note" id="test-name"></p>
+    <p class="note">Visitors are people, counted once each, and "Clicked" is how many of them clicked at least once. A video weighs more than a still: if the page gets slower, the test measures speed as well as motion. Updates every 5 seconds.</p>
+  </main>
+
+  <script src="/results.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "mischief-motion-ab",
+  "version": "0.1.0",
+  "description": "Motion variants of a product photo with tbc/mischief-1 on OpenRouter, served as an A/B test against the still",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "dev": "tsx src/app/main.ts",
+    "test-run": "tsx scripts/test-run.ts",
+    "make-still": "tsx scripts/make-still.ts",
+    "simulate": "tsx scripts/simulate.ts",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "check-keys": "bash scripts/check-keys.sh",
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
+}
