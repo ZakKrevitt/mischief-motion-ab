@@ -340,3 +340,14 @@ test("server: product page, A/B routes, media, and no access to counts or the jo
     await rm(root, { recursive: true });
   }
 });
+
+
+test("concurrent first increments preserve every existing and new count", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "ab-cold-"));
+  const file = join(dir, "counts.json");
+  const initial = new FileCounters(file);
+  await initial.incr("views");
+  const counters = new FileCounters(file);
+  await Promise.all(Array.from({ length: 30 }, () => counters.incr("views")));
+  assert.equal((await new FileCounters(file).getMany(["views"])).views, 31);
+});
