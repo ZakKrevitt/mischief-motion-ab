@@ -32,13 +32,17 @@ export class MemoryCounters implements Counters {
 /** Keeps every count in memory and writes the file after each change, one write at a time. */
 export class FileCounters implements Counters {
   private data: Record<string, number> | null = null;
+  private loading: Promise<Record<string, number>> | null = null;
   private writing: Promise<void> = Promise.resolve();
   constructor(readonly file: string) {}
 
   private async load(): Promise<Record<string, number>> {
     if (this.data) return this.data;
-    this.data = existsSync(this.file) ? (JSON.parse(await readFile(this.file, "utf8")) as Record<string, number>) : {};
-    return this.data;
+    this.loading ??= (async () => {
+      this.data = existsSync(this.file) ? (JSON.parse(await readFile(this.file, "utf8")) as Record<string, number>) : {};
+      return this.data;
+    })().catch((err) => { this.loading = null; throw err; });
+    return this.loading;
   }
 
   async incr(key: string) {

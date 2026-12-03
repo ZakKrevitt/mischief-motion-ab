@@ -10,7 +10,7 @@ Two steps. Step 1 (command line, on your machine) turns one product photo into a
 - `src/app/clips.ts`: runs a batch of clips with a paid-job ledger, so a rerun never pays twice.
 - `src/app/canvas.ts`: places a photo whole on a 16:9 frame (copied from [mischief-store](https://github.com/ZakKrevitt/mischief-store)).
 - `src/app/variants.ts`, `loop.ts`, `experiment.ts`: step 1. `stills.ts`: the optional sample still.
-- `src/ab/handler.ts`, `stats.ts`, `counters.ts`: step 2. Web standards only, so it runs in Node, Workers or Vercel Edge.
+- `src/ab/handler.ts` and `stats.ts`: step 2, using Web standards. `counters.ts` includes the Node-only `FileCounters`; edge adapters import its `Counters` type only and supply their own storage.
 - `src/app/server.ts`: the local server (demo product page, results page, media). It never sees the key.
 - `edge/cloudflare-worker.ts`: the handler as a Worker with D1 counts. Not deployed by us.
 
